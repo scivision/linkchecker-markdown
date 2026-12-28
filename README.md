@@ -57,28 +57,31 @@ lc.check_links("~/web")
 
 ### Command-line
 
-This program may be invoked:
+To check a single Markdown file, pass its path:
 
 ```sh
-python -m linkcheckmd
+python -m linkcheckmd README.md
 ```
+
+To check Markdown files throughout a directory tree, use `-r` (`--recurse`).
+Omit it to check files in the specified directory and Hugo index pages in its immediate subdirectories.
 
 * Jekyll
 
     ```sh
-    python -m linkcheckmd ~/web/_posts
+    python -m linkcheckmd -r ~/web/_posts
     ```
 
 * Hugo
 
     ```sh
-    python -m linkcheckmd ~/web/content
+    python -m linkcheckmd -r ~/web/content
     ```
 
 * MkDocs Documentation
 
     ```sh
-    python -m linkcheckmd ~/docs
+    python -m linkcheckmd -r ~/docs
     ```
 
 The `-v` `--verbose` options prints the URLs as they are checked.
